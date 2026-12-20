@@ -174,6 +174,6 @@ nav:
       - courses/cs/index.md
       - 图形学:
           - courses/cs/cg/index.md
-          - 课程笔记:
+          - Quiz:
               - courses/cs/cg/notes/index.md
   - 关于本站: about.md
