@@ -14,4 +14,6 @@
     - [在线幻灯片](https://slides.auspiow.top/IntelligentDesign/#/) 
     - [可下载的PDF](https://slides.auspiow.top/IntelligentDesign/lec0.pdf)
 
-2. 模拟题在后面的页面中
+2. 练习题与模拟题：
+    - 可在左侧目录直接在线刷题（共 8 个章节、149 题）
+    - [下载全部练习题合集 PDF](file/智能设计基础练习题合集.pdf){ download="智能设计基础练习题合集.pdf" } / [在线预览](file/智能设计基础练习题合集.pdf){ target="_blank" }
