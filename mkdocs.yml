@@ -88,6 +88,14 @@ plugins:
       ignore_languages:
         - mermaid
         - math
+  - mkdocs_quiz:
+      auto_number: false
+      show_correct: true
+      auto_submit: true
+      disable_after_submit: true
+      show_progress: true
+      confetti: true
+  - callouts
 
 markdown_extensions:
   # 基础增强
@@ -137,6 +145,7 @@ extra_css:
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/uptime.js
+  - javascripts/quiz-enhance.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 extra:
@@ -165,8 +174,14 @@ nav:
       - courses/id/index.md
       - 智能设计基础:
           - courses/id/fid/index.md
-          - 模拟题:
-              - courses/id/fid/notes/index.md
+          - 人工智能基础概念练习: courses/id/fid/notes/1.md
+          - 大语言模型基础练习: courses/id/fid/notes/2.md
+          - 智能体与上下文工程试题: courses/id/fid/notes/3.md
+          - Python概论、数据类型、运算符: courses/id/fid/notes/4.md
+          - 字符串、列表、元组、随机数: courses/id/fid/notes/5.md
+          - 函数和类: courses/id/fid/notes/6.md
+          - pandas、sklearn、numpy: courses/id/fid/notes/7.md
+          - 机器学习、深度学习部分练习题: courses/id/fid/notes/8.md
       - 感知、通信与控制:
           - courses/id/scc/index.md
           - 课程笔记:

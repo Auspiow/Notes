@@ -128,3 +128,85 @@
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+/* =========================================================
+   mkdocs-quiz Material 风格微调（题型标签 + 轻量提交按钮）
+   ========================================================= */
+
+.md-typeset .quiz,
+.md-typeset .quiz-results {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.45rem;
+}
+
+.md-typeset .quiz-type-tag {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.08rem 0.45rem;
+  border-radius: 0.28rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.45;
+  vertical-align: 0.08em;
+}
+
+.md-typeset .quiz-type-tag--single {
+  color: var(--md-primary-fg-color);
+  background: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent);
+}
+
+.md-typeset .quiz-type-tag--multi {
+  color: #7c3aed;
+  background: color-mix(in srgb, #7c3aed 12%, transparent);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .quiz-type-tag--multi {
+  color: #c4b5fd;
+  background: color-mix(in srgb, #a78bfa 18%, transparent);
+}
+
+.md-typeset .quiz-type-tag--judge {
+  color: #0284c7;
+  background: color-mix(in srgb, #0284c7 12%, transparent);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .quiz-type-tag--judge {
+  color: #7dd3fc;
+  background: color-mix(in srgb, #38bdf8 18%, transparent);
+}
+
+.md-typeset .quiz-type-tag--fill {
+  color: #d97706;
+  background: color-mix(in srgb, #d97706 13%, transparent);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .quiz-type-tag--fill {
+  color: #fcd34d;
+  background: color-mix(in srgb, #fbbf24 18%, transparent);
+}
+
+/* 轻量圆角提交按钮：未作答或已判题时隐藏，勾选/填写后柔和浮现 */
+.md-typeset .quiz form button.quiz-button {
+  margin: 0.35rem 0 0 0.6rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--md-primary-fg-color) 45%, transparent);
+  background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+  color: var(--md-primary-fg-color);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.md-typeset .quiz form button.quiz-button:hover:not(:disabled) {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  opacity: 1;
+}
+
+.md-typeset .quiz form button.quiz-button.is-quiz-idle,
+.md-typeset .quiz form button.quiz-button:disabled {
+  display: none;
+}
