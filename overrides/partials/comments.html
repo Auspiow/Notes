@@ -1,0 +1,47 @@
+{% if config.extra.giscus and config.extra.giscus.enabled and page.meta.comments is not sameas false %}
+  <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ config.extra.giscus.repo }}"
+    data-repo-id="{{ config.extra.giscus.repo_id }}"
+    data-category="{{ config.extra.giscus.category }}"
+    data-category-id="{{ config.extra.giscus.category_id }}"
+    data-mapping="{{ config.extra.giscus.mapping | default('pathname') }}"
+    data-strict="{{ config.extra.giscus.strict | default('0') }}"
+    data-reactions-enabled="{{ config.extra.giscus.reactions_enabled | default('1') }}"
+    data-emit-metadata="{{ config.extra.giscus.emit_metadata | default('0') }}"
+    data-input-position="{{ config.extra.giscus.input_position | default('top') }}"
+    data-theme="preferred_color_scheme"
+    data-lang="{{ config.extra.giscus.lang | default('zh-CN') }}"
+    crossorigin="anonymous"
+    async>
+  </script>
+
+  <!-- 跟随 Material 主题切换自动同步 Giscus 明暗模式 -->
+  <script>
+    var giscus = document.querySelector("script[src*=giscus]");
+
+    var palette = __md_get("__palette");
+    if (palette && typeof palette.color === "object") {
+      var theme = palette.color.scheme === "slate" ? "transparent_dark" : "light";
+      giscus.setAttribute("data-theme", theme);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      var ref = document.querySelector("[data-md-component=palette]");
+      if (!ref) return;
+      ref.addEventListener("change", function() {
+        var palette = __md_get("__palette");
+        if (palette && typeof palette.color === "object") {
+          var theme = palette.color.scheme === "slate" ? "transparent_dark" : "light";
+          var frame = document.querySelector(".giscus-frame");
+          if (frame) {
+            frame.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: theme } } },
+              "https://giscus.app"
+            );
+          }
+        }
+      });
+    });
+  </script>
+{% endif %}

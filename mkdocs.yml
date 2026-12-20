@@ -1,0 +1,179 @@
+site_name: Auspiow's Notes
+site_url: https://notes.auspiow.top/
+site_author: Auspiow
+site_description: 课程笔记与历年题整理分享站
+copyright: Copyright &copy; 2026 Auspiow
+
+repo_name: Auspiow/Notes
+repo_url: https://github.com/Auspiow/Notes
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  favicon: assets/favicon.ico
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
+  icon:
+    logo: material/notebook-outline
+    repo: fontawesome/brands/github
+  palette:
+    # 浅色模式
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换至深色模式
+    # 深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换至浅色模式
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.expand
+    - navigation.path
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.action.edit
+    - content.action.view
+    - content.tabs.link
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - tags
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      slide_effect: slide
+      width: 100%
+      height: auto
+      zoomable: true
+      draggable: true
+      auto_caption: false
+  - git-revision-date-localized:
+      enable_creation_date: true
+      enable_git_follow: false
+      type: date
+      locale: zh
+      timezone: Asia/Shanghai
+      fallback_to_build_date: true
+      strict: false
+  - statistics:
+      page_read_time: true
+      words_per_minute: 300
+      codelines_per_minute: 80
+      ignore_languages:
+        - mermaid
+        - math
+
+markdown_extensions:
+  # 基础增强
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 4
+  # PyMdown 扩展
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Auspiow
+      name: GitHub
+  generator: false
+  # Giscus 评论区配置（创建 GitHub 仓库并开启 Discussions 后，前往 https://giscus.app/zh-CN 获取参数并改为 enabled: true）
+  giscus:
+    enabled: false
+    repo: "Auspiow/Notes"
+    repo_id: ""
+    category: "Announcements"
+    category_id: ""
+    mapping: "pathname"
+    strict: "0"
+    reactions_enabled: "1"
+    emit_metadata: "0"
+    input_position: "top"
+    lang: "zh-CN"
+
+nav:
+  - 首页: index.md
+  - 工业设计:
+      - courses/id/index.md
+      - 智能设计基础:
+          - courses/id/fid/index.md
+          - 模拟题:
+              - courses/id/fid/notes/index.md
+      - 感知、通信与控制:
+          - courses/id/scc/index.md
+          - 课程笔记:
+              - courses/id/scc/notes/index.md
+  - CS:
+      - courses/cs/index.md
+      - 图形学:
+          - courses/cs/cg/index.md
+          - 课程笔记:
+              - courses/cs/cg/notes/index.md
+  - 关于本站: about.md
