@@ -7,6 +7,15 @@
   --md-code-font: "JetBrains Mono", Consolas, Monaco, monospace;
 }
 
+/* 首页朴素统计行 */
+.site-meta-line {
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.82rem;
+  color: var(--md-default-fg-color--light);
+}
+
 /* 首页统计条 */
 .site-stats {
   display: grid;

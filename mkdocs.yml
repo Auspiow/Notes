@@ -136,6 +136,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/mathjax.js
+  - javascripts/uptime.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 extra:
@@ -144,18 +145,18 @@ extra:
       link: https://github.com/Auspiow
       name: GitHub
   generator: false
-  # Giscus 评论区配置（创建 GitHub 仓库并开启 Discussions 后，前往 https://giscus.app/zh-CN 获取参数并改为 enabled: true）
+  # Giscus 评论区配置
   giscus:
-    enabled: false
+    enabled: true
     repo: "Auspiow/Notes"
-    repo_id: ""
+    repo_id: "R_kgDOWaatsg"
     category: "Announcements"
-    category_id: ""
+    category_id: "DIC_kwDOWaatss4DN6fs"
     mapping: "pathname"
     strict: "0"
     reactions_enabled: "1"
     emit_metadata: "0"
-    input_position: "top"
+    input_position: "bottom"
     lang: "zh-CN"
 
 nav:
