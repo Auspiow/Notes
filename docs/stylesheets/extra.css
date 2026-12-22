@@ -118,13 +118,32 @@
   vertical-align: middle;
 }
 
-/* 表格更适合宽屏阅读 */
+/* 表格紧凑样式：缩小字号与单元格留白 */
 .md-typeset table:not([class]) {
-  font-size: 0.82rem;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+/* 修复 Material 表格选择器优先级问题，避免表内出现多余横向滚动条（超宽时由外层 scrollwrap 滚动） */
+.md-typeset .md-typeset__table table:not([class]) {
+  display: table;
+  overflow: hidden;
+  width: 100%;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.55em 0.9em;
+  min-width: auto;
+}
+
+.md-typeset__scrollwrap {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
 }
 
 /* 行间公式横向滚动防止移动端溢出 */
-.md-typeset .arithmatex {
+.md-typeset div.arithmatex {
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -209,4 +228,35 @@
 .md-typeset .quiz form button.quiz-button.is-quiz-idle,
 .md-typeset .quiz form button.quiz-button:disabled {
   display: none;
+}
+
+/* 右侧目录单行显示，超出部分省略号截断 */
+.md-nav--secondary .md-nav__link {
+  min-width: 0;
+}
+
+.md-nav--secondary .md-nav__link .md-ellipsis {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 正文各级标题样式调整（不影响搜索结果） */
+.md-content .md-typeset h1 {
+  color: var(--md-default-fg-color);
+}
+
+.md-content .md-typeset h2 {
+  font-size: 1.72em;
+}
+
+.md-content .md-typeset h3 {
+  font-size: 1.1em;
+}
+
+/* 适度加宽页面容器 */
+.md-grid {
+  max-width: 65rem;
 }
