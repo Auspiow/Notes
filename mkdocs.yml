@@ -190,6 +190,8 @@ nav:
       - courses/cs/index.md
       - 图形学:
           - courses/cs/cg/index.md
-          - Quiz:
+          - 验收问题:
               - courses/cs/cg/notes/index.md
+          - Quiz:
+              - courses/cs/cg/quiz/index.md
   - 关于本站: about.md
